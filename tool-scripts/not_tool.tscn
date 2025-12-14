@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://bjlueqnnmoa2f"]
+
+[ext_resource type="Script" uid="uid://d1yyc3qwh0lub" path="res://NotTool.cs" id="1_kmivm"]
+[ext_resource type="Texture2D" uid="uid://dak7nlmcy5520" path="res://icon.svg" id="2_rqshw"]
+[ext_resource type="Script" uid="uid://yh5hqdp7qxwq" path="res://Spy.cs" id="3_k7ok4"]
+
+[node name="NotTool" type="Node2D"]
+script = ExtResource("1_kmivm")
+radius = 22
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(-172, 63)
+texture = ExtResource("2_rqshw")
+
+[node name="Spy" type="Node2D" parent="." node_paths=PackedStringArray("NotTool")]
+script = ExtResource("3_k7ok4")
+NotTool = NodePath("..")
+metadata/_custom_type_script = "uid://yh5hqdp7qxwq"

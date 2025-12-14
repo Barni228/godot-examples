@@ -1,0 +1,72 @@
+[gd_scene load_steps=4 format=3 uid="uid://dfubjll6m522d"]
+
+[ext_resource type="Script" uid="uid://k6i8dgbfsps4" path="res://ui.gd" id="1_llkoi"]
+[ext_resource type="Script" uid="uid://djvwfd4hy4bja" path="res://ui_shortcuts.gd" id="2_y2cfu"]
+
+[sub_resource type="Theme" id="Theme_8kdad"]
+default_font_size = 24
+
+[node name="UI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1920.0
+offset_bottom = -1080.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_8kdad")
+script = ExtResource("1_llkoi")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_right = 448.0
+offset_bottom = 179.0
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 32
+
+[node name="Text" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Help" type="Label" parent="MarginContainer/Text"]
+layout_mode = 2
+text = "Press `?` for help"
+
+[node name="HelpMessage" type="VBoxContainer" parent="MarginContainer/Text"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="MarginContainer/Text/HelpMessage"]
+layout_mode = 2
+text = "Keyboard shortcuts:"
+horizontal_alignment = 1
+
+[node name="Shortcuts" type="GridContainer" parent="MarginContainer/Text/HelpMessage"]
+layout_mode = 2
+theme_override_constants/h_separation = 32
+columns = 2
+script = ExtResource("2_y2cfu")
+
+[node name="Left" type="Label" parent="MarginContainer/Text/HelpMessage/Shortcuts"]
+layout_mode = 2
+text = "LH	- Left Hand
+LL	- Left Leg"
+tab_stops = PackedFloat32Array(48)
+
+[node name="Right" type="Label" parent="MarginContainer/Text/HelpMessage/Shortcuts"]
+layout_mode = 2
+text = "RH	- Right Hand
+RL	- Right Leg"
+tab_stops = PackedFloat32Array(48)
+
+[node name="Flip" type="Label" parent="MarginContainer/Text/HelpMessage/Shortcuts"]
+layout_mode = 2
+text = "F	- flip"
+tab_stops = PackedFloat32Array(48)
+
+[node name="Cancel" type="Label" parent="MarginContainer/Text/HelpMessage"]
+layout_mode = 2
+text = "Press Esc to cancel"
+
+[node name="Precision" type="Label" parent="MarginContainer/Text/HelpMessage"]
+layout_mode = 2
+text = "Hold `Shift` for precision"

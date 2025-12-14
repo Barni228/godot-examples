@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=4 uid="uid://hbrwjbwpmk1l"]
+
+[ext_resource type="TileSet" uid="uid://yn4id1681ex5" path="res://scenes/tileset.tres" id="1_4wift"]
+[ext_resource type="PackedScene" uid="uid://b8bhjc8kja4f2" path="res://scenes/player.tscn" id="2_022mj"]
+
+[sub_resource type="NavigationPolygon" id="NavigationPolygon_iwnir"]
+vertices = PackedVector2Array(1960, 510, 120, 510, 270, 400, 2070, -900, 2070, 1290, 1960, 660, 120, 400, -510, 790, -510, -400, 120, 1180, 120, -510, -1570, -510, -660, -400, 270, 1180, 270, 660, -2070, 1290, -660, 790, -2070, -900, 270, -660, -1570, -660)
+polygons = Array[PackedInt32Array]([PackedInt32Array(0, 1, 2, 3), PackedInt32Array(3, 4, 5, 0), PackedInt32Array(6, 2, 1), PackedInt32Array(7, 8, 1, 9), PackedInt32Array(6, 1, 8), PackedInt32Array(10, 6, 8), PackedInt32Array(11, 10, 8, 12), PackedInt32Array(13, 14, 5, 4), PackedInt32Array(13, 4, 15, 9), PackedInt32Array(7, 9, 15, 16), PackedInt32Array(16, 15, 17, 11), PackedInt32Array(3, 2, 18), PackedInt32Array(17, 3, 18, 19), PackedInt32Array(11, 12, 16), PackedInt32Array(17, 19, 11)])
+outlines = Array[PackedVector2Array]([PackedVector2Array(-2210, -1040, 2210, -1040, 2210, 1430, -2210, 1430)])
+
+[node name="Level" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, 130)
+zoom = Vector2(0.4, 0.4)
+
+[node name="NavigationRegion2D" type="NavigationRegion2D" parent="."]
+navigation_polygon = SubResource("NavigationPolygon_iwnir")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="NavigationRegion2D"]
+tile_map_data = PackedByteArray("AAD6//3/AAABAAEAAAD6//7/AAAAAAIAAAD6////AAAAAAIAAAD6/wAAAAAAAAIAAAD6/wEAAAAAAAIAAAD6/wIAAAAAAAIAAAD6/wMAAAABAAIAAAD7//3/AAABAAAAAAD7/wMAAAABAAAAAAD8//3/AAABAAAAAAD8//7/AAABAAAAAAD8/wMAAAABAAAAAAD9//3/AAABAAAAAAD9//7/AAABAAAAAAD9/wMAAAABAAAAAAD+//3/AAABAAAAAAD+//7/AAABAAAAAAD+////AAAAAAIAAAD+/wAAAAAAAAIAAAD+/wEAAAAAAAIAAAD+/wMAAAABAAAAAAD///3/AAABAAAAAAD///7/AAABAAAAAAD//wMAAAABAAAAAAAAAP3/AAABAAAAAAAAAP7/AAACAAEAAAAAAP//AAAAAAIAAAAAAAAAAAAAAAIAAAAAAAEAAAABAAEAAAAAAAIAAAAAAAIAAAAAAAMAAAABAAAAAAABAP3/AAABAAAAAAABAAEAAAABAAAAAAABAAMAAAABAAAAAAACAP3/AAABAAAAAAACAAEAAAABAAAAAAACAAMAAAABAAAAAAADAP3/AAABAAAAAAADAAEAAAABAAAAAAADAAMAAAABAAAAAAAEAP3/AAABAAAAAAAEAAEAAAABAAAAAAAEAAMAAAABAAAAAAAFAP3/AAACAAEAAAAFAP7/AAAAAAIAAAAFAP//AAAAAAIAAAAFAAAAAAAAAAIAAAAFAAEAAAAAAAIAAAAFAAIAAAAAAAIAAAAFAAMAAAACAAIAAAA=")
+tile_set = ExtResource("1_4wift")
+
+[node name="Player" parent="." node_paths=PackedStringArray("path_line", "points_parent") instance=ExtResource("2_022mj")]
+path_line = NodePath("../PathLine")
+points_parent = NodePath("../Points")
+
+[node name="PathLine" type="Line2D" parent="."]
+
+[node name="Points" type="Node2D" parent="."]

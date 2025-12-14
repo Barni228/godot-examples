@@ -1,0 +1,319 @@
+[gd_scene load_steps=8 format=3 uid="uid://cjec1v28i7mhk"]
+
+[ext_resource type="Texture2D" uid="uid://t27cec4lhxse" path="res://gBot_pieces.png" id="1_74mep"]
+[ext_resource type="Script" path="res://g_bot.gd" id="1_pf1p5"]
+
+[sub_resource type="SkeletonModification2DTwoBoneIK" id="SkeletonModification2DTwoBoneIK_ir2aj"]
+target_nodepath = NodePath("../SkeletonTargets/ArmRight")
+flip_bend_direction = true
+joint_one_bone_idx = 4
+joint_one_bone2d_node = NodePath("Hip/Chest/ArmRight")
+joint_two_bone_idx = 5
+joint_two_bone2d_node = NodePath("Hip/Chest/ArmRight/HandRight")
+
+[sub_resource type="SkeletonModification2DTwoBoneIK" id="SkeletonModification2DTwoBoneIK_3dnjg"]
+target_nodepath = NodePath("../SkeletonTargets/ArmLeft")
+flip_bend_direction = true
+joint_one_bone_idx = 6
+joint_one_bone2d_node = NodePath("Hip/Chest/ArmLeft")
+joint_two_bone_idx = 7
+joint_two_bone2d_node = NodePath("Hip/Chest/ArmLeft/HandLeft")
+
+[sub_resource type="SkeletonModification2DTwoBoneIK" id="SkeletonModification2DTwoBoneIK_lduc0"]
+target_nodepath = NodePath("../SkeletonTargets/LegRight")
+joint_one_bone_idx = 8
+joint_one_bone2d_node = NodePath("Hip/LegRight")
+joint_two_bone_idx = 9
+joint_two_bone2d_node = NodePath("Hip/LegRight/CalfRight")
+
+[sub_resource type="SkeletonModification2DTwoBoneIK" id="SkeletonModification2DTwoBoneIK_tiec6"]
+target_nodepath = NodePath("../SkeletonTargets/LegLeft")
+joint_one_bone_idx = 11
+joint_one_bone2d_node = NodePath("Hip/LegLeft")
+joint_two_bone_idx = 12
+joint_two_bone2d_node = NodePath("Hip/LegLeft/CalfLeft")
+
+[sub_resource type="SkeletonModificationStack2D" id="SkeletonModificationStack2D_ciutk"]
+enabled = true
+modification_count = 4
+modifications/0 = SubResource("SkeletonModification2DTwoBoneIK_ir2aj")
+modifications/1 = SubResource("SkeletonModification2DTwoBoneIK_3dnjg")
+modifications/2 = SubResource("SkeletonModification2DTwoBoneIK_lduc0")
+modifications/3 = SubResource("SkeletonModification2DTwoBoneIK_tiec6")
+
+[node name="GBot" type="Node2D"]
+script = ExtResource("1_pf1p5")
+
+[node name="Polygons" type="Node2D" parent="."]
+
+[node name="ArmLeft" type="Polygon2D" parent="Polygons"]
+position = Vector2(64, 64)
+scale = Vector2(0.9, 0.9)
+offset = Vector2(-238.08, -200.888)
+texture = ExtResource("1_74mep")
+skeleton = NodePath("../../Skeleton2D")
+polygon = PackedVector2Array(243.274, 187.821, 244.927, 181.056, 261.607, 125.634, 279.401, 77.8258, 273.47, 42.5986, 221.707, 27.6809, 177.853, 47.631, 185.222, 92.0246, 184.683, 132.464, 189.127, 180.042, 190.953, 189.071, 190.953, 193.028, 190.751, 198.709, 184.401, 211.499, 182.44, 260.19, 189.303, 292.704, 202.538, 318.52, 210.054, 345.643, 233.092, 356.754, 273.613, 344.99, 294.367, 303.706, 245.84, 199.521, 242.289, 194.448, 217.732, 178.4, 218.45, 185.23, 219.169, 194.036, 219.709, 199.249, 219.888, 207.157)
+uv = PackedVector2Array(243.274, 187.821, 244.927, 181.056, 261.607, 125.634, 279.401, 77.8258, 273.47, 42.5986, 221.707, 27.6809, 177.853, 47.631, 185.222, 92.0246, 184.683, 132.464, 189.127, 180.042, 190.953, 189.071, 190.953, 193.028, 190.751, 198.709, 184.401, 211.499, 182.44, 260.19, 189.303, 292.704, 202.538, 318.52, 210.054, 345.643, 233.092, 356.754, 273.613, 344.99, 294.367, 303.706, 245.84, 199.521, 242.289, 194.448, 217.732, 178.4, 218.45, 185.23, 219.169, 194.036, 219.709, 199.249, 219.888, 207.157)
+polygons = [PackedInt32Array(1, 23, 0), PackedInt32Array(23, 9, 24), PackedInt32Array(24, 0, 23), PackedInt32Array(22, 24, 0), PackedInt32Array(25, 22, 24), PackedInt32Array(9, 24, 10), PackedInt32Array(25, 10, 24), PackedInt32Array(26, 10, 25), PackedInt32Array(22, 26, 25), PackedInt32Array(26, 11, 10), PackedInt32Array(22, 26, 21), PackedInt32Array(26, 12, 11), PackedInt32Array(21, 27, 26), PackedInt32Array(12, 27, 26), PackedInt32Array(1, 2, 3, 4, 5, 23), PackedInt32Array(23, 9, 8, 7, 6, 5), PackedInt32Array(20, 19, 27, 21), PackedInt32Array(18, 19, 27), PackedInt32Array(18, 17, 16, 15, 14, 13, 12, 27)]
+bones = ["Hip", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hip/Chest", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hip/Chest/Head", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hip/Chest/Head/Jaw", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hip/Chest/ArmRight", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hip/Chest/ArmRight/HandRight", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hip/Chest/ArmLeft", PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0), "Hip/Chest/ArmLeft/HandLeft", PackedFloat32Array(1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1), "Hip/LegRight", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hip/LegRight/CalfRight", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hip/LegRight/CalfRight/FootRight", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hip/LegLeft", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hip/LegLeft/CalfLeft", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0), "Hip/LegLeft/CalfLeft/FootLeft", PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)]
+internal_vertex_count = 5
+
+[node name="LegLeft" type="Polygon2D" parent="Polygons"]
+position = Vector2(0, 192)
+scale = Vector2(0.899976, 0.899976)
+offset = Vector2(-292.524, -440.888)
+texture = ExtResource("1_74mep")
+polygon = PackedVector2Array(350.229, 398.205, 290.323, 379.546, 254.477, 505.373, 259.633, 509.792, 268.874, 517.443, 280.324, 516.106, 291.643, 509.315, 304.975, 497.66, 320.906, 485.418, 332.561, 476.026)
+uv = PackedVector2Array(350.229, 398.205, 290.323, 379.546, 254.477, 505.373, 259.633, 509.792, 268.874, 517.443, 280.324, 516.106, 291.643, 509.315, 304.975, 497.66, 320.906, 485.418, 332.561, 476.026)
+
+[node name="CalfLeft" type="Polygon2D" parent="Polygons"]
+position = Vector2(32, 320)
+scale = Vector2(0.9, 0.9)
+offset = Vector2(-328.08, -583.111)
+texture = ExtResource("1_74mep")
+polygon = PackedVector2Array(348.399, 582.4, 338.504, 475.287, 322.177, 484.494, 307.937, 495.051, 301.554, 499.47, 298.117, 492.964, 289.278, 486.335, 280.071, 486.703, 270.25, 491.982, 253.106, 507.272, 246.186, 693.312, 402.768, 693.905, 411.071, 663.656, 387.149, 596.041)
+uv = PackedVector2Array(348.399, 582.4, 338.504, 475.287, 322.177, 484.494, 307.937, 495.051, 301.554, 499.47, 298.117, 492.964, 289.278, 486.335, 280.071, 486.703, 270.25, 491.982, 253.106, 507.272, 246.186, 693.312, 402.768, 693.905, 411.071, 663.656, 387.149, 596.041)
+
+[node name="Body" type="Polygon2D" parent="Polygons"]
+offset = Vector2(-38.0717, -74)
+texture = ExtResource("1_74mep")
+polygon = PackedVector2Array(24.6445, -61.2238, 68.5155, -37.0733, 71.9318, 3.92228, 113.408, 86.6803, 95.6899, 142.129, 74.6036, 253.812, -2.21201, 277.88, -74.4191, 242.033, -74.9312, -36.0415)
+uv = PackedVector2Array(442.244, 12.799, 486.115, 36.9495, 489.532, 77.945, 531.008, 160.703, 513.29, 216.152, 492.204, 327.835, 415.388, 351.903, 343.181, 316.056, 342.669, 37.9813)
+
+[node name="LegRight" type="Polygon2D" parent="Polygons"]
+position = Vector2(-96, 192)
+scale = Vector2(0.950025, 0.950025)
+offset = Vector2(-73.2433, -438.73)
+texture = ExtResource("1_74mep")
+polygon = PackedVector2Array(126.229, 398.205, 66.3231, 379.546, 30.4771, 505.373, 35.6331, 509.792, 44.8741, 517.443, 56.3241, 516.106, 67.6431, 509.315, 80.9751, 497.66, 96.9061, 485.418, 108.561, 476.026)
+uv = PackedVector2Array(126.229, 398.205, 66.3231, 379.546, 30.4771, 505.373, 35.6331, 509.792, 44.8741, 517.443, 56.3241, 516.106, 67.6431, 509.315, 80.9751, 497.66, 96.9061, 485.418, 108.561, 476.026)
+
+[node name="CalfRight" type="Polygon2D" parent="Polygons"]
+position = Vector2(-64, 320)
+scale = Vector2(0.95, 0.95)
+offset = Vector2(-331.238, -573.637)
+texture = ExtResource("1_74mep")
+polygon = PackedVector2Array(348.399, 582.4, 338.504, 475.287, 322.177, 484.494, 307.937, 495.051, 301.554, 499.47, 298.117, 492.964, 289.278, 486.335, 280.071, 486.703, 270.25, 491.982, 253.106, 507.272, 246.186, 693.312, 402.768, 693.905, 411.071, 663.656, 387.149, 596.041)
+uv = PackedVector2Array(124.399, 582.4, 114.504, 475.287, 98.177, 484.494, 83.9371, 495.051, 77.554, 499.47, 74.1171, 492.964, 65.2781, 486.335, 56.0711, 486.703, 46.25, 491.982, 29.106, 507.272, 22.1861, 693.312, 178.768, 693.905, 187.071, 663.656, 163.149, 596.041)
+
+[node name="Head" type="Polygon2D" parent="Polygons"]
+position = Vector2(0, -256)
+offset = Vector2(-90.4163, -208.294)
+texture = ExtResource("1_74mep")
+skeleton = NodePath("../../Skeleton2D")
+polygon = PackedVector2Array(249.883, 318.903, -98.3495, 332.869, -94.1595, 133.147, 26.884, 16.2939, 238.244, 56.7969)
+uv = PackedVector2Array(821.581, 531.66, 473.348, 545.626, 477.538, 345.905, 598.582, 229.051, 809.942, 269.554)
+
+[node name="Jaw" type="Polygon2D" parent="Polygons"]
+position = Vector2(0, -128)
+offset = Vector2(-662.416, -639.294)
+texture = ExtResource("1_74mep")
+skeleton = NodePath("../../Skeleton2D")
+polygon = PackedVector2Array(473.345, 560.057, 834.147, 553.539, 804.352, 681.101, 521.762, 698.326)
+uv = PackedVector2Array(473.345, 560.057, 834.147, 553.539, 789.454, 689.015, 506.864, 698.326)
+
+[node name="ExamplePolygon" type="Node2D" parent="."]
+position = Vector2(1360, 32)
+
+[node name="ArmLeft" type="Polygon2D" parent="ExamplePolygon"]
+position = Vector2(64, 64)
+scale = Vector2(0.92, 0.92)
+offset = Vector2(-87.9909, -180.652)
+texture = ExtResource("1_74mep")
+polygon = PackedVector2Array(85.477, 7.25848, 131.915, 43.5222, 123.828, 102.483, 95.9126, 183.881, 136.09, 308.847, 125.721, 351.501, 43.6906, 363.428, 8.07159, 224.083, 39.3891, 32.2633)
+uv = PackedVector2Array(228.456, 29.6213, 276.456, 53.6213, 268.456, 101.621, 244.456, 189.621, 296.09, 308.847, 285.721, 351.501, 212.456, 357.621, 180.456, 277.621, 180.456, 45.6213)
+
+[node name="LegLeft" type="Polygon2D" parent="ExamplePolygon"]
+position = Vector2(32, 288)
+scale = Vector2(0.9, 0.9)
+offset = Vector2(-79.1907, -156.444)
+texture = ExtResource("1_74mep")
+polygon = PackedVector2Array(170.124, 302.464, 105.644, -17.6909, 18.6695, -13.1923, -21.8184, 297.965)
+uv = PackedVector2Array(418.3, 699.845, 353.819, 379.69, 266.845, 384.189, 226.357, 695.346)
+
+[node name="Body" type="Polygon2D" parent="ExamplePolygon"]
+offset = Vector2(-38.0717, -74)
+texture = ExtResource("1_74mep")
+polygon = PackedVector2Array(24.6445, -61.2238, 68.5155, -37.0733, 71.9318, 3.92228, 113.408, 86.6803, 95.6899, 142.129, 74.6036, 253.812, -2.21201, 277.88, -74.4191, 242.033, -74.9312, -36.0415)
+uv = PackedVector2Array(442.244, 12.799, 486.115, 36.9495, 489.532, 77.945, 531.008, 160.703, 513.29, 216.152, 492.204, 327.835, 415.388, 351.903, 343.181, 316.056, 342.669, 37.9813)
+
+[node name="LegRight" type="Polygon2D" parent="ExamplePolygon"]
+position = Vector2(-64, 288)
+scale = Vector2(0.95, 0.95)
+offset = Vector2(-83.2333, -142.947)
+texture = ExtResource("1_74mep")
+polygon = PackedVector2Array(170.124, 302.464, 105.644, -17.6909, 18.6695, -13.1923, -21.8184, 297.965)
+uv = PackedVector2Array(194.117, 699.095, 129.636, 378.941, 42.6624, 383.439, 2.1745, 694.596)
+
+[node name="ArmRight" type="Polygon2D" parent="ExamplePolygon"]
+position = Vector2(-128, 64)
+scale = Vector2(0.95, 0.95)
+offset = Vector2(-72.707, -175.579)
+texture = ExtResource("1_74mep")
+polygon = PackedVector2Array(28.5072, 15.973, 140.507, 15.973, 148.507, 359.973, 12.5071, 367.973)
+uv = PackedVector2Array(28.5072, 15.973, 140.507, 15.973, 148.507, 359.973, 12.5071, 367.973)
+
+[node name="Head" type="Polygon2D" parent="ExamplePolygon"]
+position = Vector2(0, -256)
+offset = Vector2(-90.4163, -208.294)
+texture = ExtResource("1_74mep")
+polygon = PackedVector2Array(249.883, 318.903, -98.3495, 332.869, -94.1595, 133.147, 26.884, 16.2939, 238.244, 56.7969)
+uv = PackedVector2Array(821.581, 531.66, 473.348, 545.626, 477.538, 345.905, 598.582, 229.051, 809.942, 269.554)
+
+[node name="Jaw" type="Polygon2D" parent="ExamplePolygon"]
+position = Vector2(0, -128)
+offset = Vector2(-662.416, -639.294)
+texture = ExtResource("1_74mep")
+polygon = PackedVector2Array(473.345, 560.057, 834.147, 553.539, 804.352, 681.101, 521.762, 698.326)
+uv = PackedVector2Array(473.345, 560.057, 834.147, 553.539, 789.454, 689.015, 506.864, 698.326)
+
+[node name="Skeleton2D" type="Skeleton2D" parent="."]
+modification_stack = SubResource("SkeletonModificationStack2D_ciutk")
+
+[node name="Hip" type="Bone2D" parent="Skeleton2D"]
+position = Vector2(-16, 176)
+rest = Transform2D(1, 0, 0, 1, -16, 176)
+
+[node name="Chest" type="Bone2D" parent="Skeleton2D/Hip"]
+position = Vector2(0, -48)
+rest = Transform2D(1, 0, 0, 1, 0, -48)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/Hip/Chest"]
+position = Vector2(16, -128)
+remote_path = NodePath("../../../../Polygons/Body")
+
+[node name="Head" type="Bone2D" parent="Skeleton2D/Hip/Chest"]
+position = Vector2(0, -192)
+rest = Transform2D(1, 0, 0, 1, 0, -192)
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/Hip/Chest/Head"]
+position = Vector2(16, -192)
+remote_path = NodePath("../../../../../Polygons/Head")
+
+[node name="Jaw" type="Bone2D" parent="Skeleton2D/Hip/Chest/Head"]
+position = Vector2(-96, -64)
+rest = Transform2D(1, 0, 0, 1, -96, -64)
+auto_calculate_length_and_angle = false
+length = 200.0
+bone_angle = 0.0
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/Hip/Chest/Head/Jaw"]
+position = Vector2(112, 0)
+remote_path = NodePath("../../../../../../Polygons/Jaw")
+
+[node name="ArmRight" type="Bone2D" parent="Skeleton2D/Hip/Chest"]
+position = Vector2(-96, -144)
+rotation = -0.0377753
+rest = Transform2D(1, 0, 0, 1, -96, -144)
+metadata/_local_pose_override_enabled_ = true
+
+[node name="ArmRight" type="Polygon2D" parent="Skeleton2D/Hip/Chest/ArmRight"]
+position = Vector2(-16, 80)
+scale = Vector2(0.95, 0.95)
+offset = Vector2(-72.707, -175.579)
+texture = ExtResource("1_74mep")
+polygon = PackedVector2Array(33.1604, 9.8877, 144.602, 22.6239, 106.712, 168.771, 93.0092, 191.251, 83.1778, 204.317, 72.1194, 210.404, 60.4523, 209.795, 52.2346, 207.259, 45.7416, 200.664, 39.9886, 193.947, 27.048, 169.504)
+uv = PackedVector2Array(33.1604, 9.8877, 144.602, 22.6239, 106.712, 168.771, 93.0092, 191.251, 83.1778, 204.317, 72.1194, 210.404, 60.4523, 209.795, 52.2346, 207.259, 45.7416, 200.664, 39.9886, 193.947, 27.048, 169.504)
+
+[node name="HandRight" type="Bone2D" parent="Skeleton2D/Hip/Chest/ArmRight"]
+position = Vector2(-20, 92)
+rotation = 1.36788
+scale = Vector2(1, 1)
+rest = Transform2D(0.258819, 0.965926, -0.965926, 0.258819, -20, 92)
+auto_calculate_length_and_angle = false
+length = 128.0
+bone_angle = 0.0
+metadata/_local_pose_override_enabled_ = true
+
+[node name="HandRight" type="Polygon2D" parent="Skeleton2D/Hip/Chest/ArmRight/HandRight"]
+position = Vector2(-10.5559, -6.9695)
+rotation = -1.309
+scale = Vector2(0.95, 0.95)
+offset = Vector2(-72.707, -175.579)
+texture = ExtResource("1_74mep")
+polygon = PackedVector2Array(142.495, 327.585, 97.9215, 182.722, 91.1548, 192.182, 89.2077, 196.191, 85.8862, 199.627, 82.2783, 202.719, 77.5824, 205.983, 72.1419, 207.873, 67.675, 209.42, 56.7942, 207.53, 49.7502, 203.464, 46.2569, 199.512, 40.6421, 195.446, 31.0211, 202.318, 24.6596, 248.297, 19.9997, 284.952, 50.3011, 361.405, 104.378, 363.735)
+uv = PackedVector2Array(142.495, 327.585, 97.9215, 182.722, 91.1548, 192.182, 89.2077, 196.191, 85.8862, 199.627, 82.2783, 202.719, 77.5824, 205.983, 72.1419, 207.873, 67.675, 209.42, 56.7942, 207.53, 49.7502, 203.464, 46.2569, 199.512, 40.6421, 195.446, 31.0211, 202.318, 24.6596, 248.297, 19.9997, 284.952, 50.3011, 361.405, 104.378, 363.735)
+
+[node name="ArmLeft" type="Bone2D" parent="Skeleton2D/Hip/Chest"]
+position = Vector2(64, -160)
+rotation = -0.127416
+rest = Transform2D(1, 0, 0, 1, 64, -160)
+metadata/_local_pose_override_enabled_ = true
+
+[node name="HandLeft" type="Bone2D" parent="Skeleton2D/Hip/Chest/ArmLeft"]
+position = Vector2(-16, 96)
+rest = Transform2D(0.258816, 0.965927, -0.965927, 0.258816, -16, 96)
+auto_calculate_length_and_angle = false
+length = 120.0
+bone_angle = 0.0
+metadata/_local_pose_override_enabled_ = true
+
+[node name="LegRight" type="Bone2D" parent="Skeleton2D/Hip"]
+position = Vector2(-80, 0)
+rest = Transform2D(1, 0, 0, 1, -64, 0)
+metadata/_local_pose_override_enabled_ = true
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/Hip/LegRight"]
+position = Vector2(0, 16)
+scale = Vector2(0.950025, 0.950025)
+remote_path = NodePath("../../../../Polygons/LegRight")
+
+[node name="CalfRight" type="Bone2D" parent="Skeleton2D/Hip/LegRight"]
+position = Vector2(0, 80)
+rest = Transform2D(1, 0, 0, 1, -16, 80)
+metadata/_local_pose_override_enabled_ = true
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/Hip/LegRight/CalfRight"]
+position = Vector2(32, 64)
+scale = Vector2(0.95, 0.95)
+remote_path = NodePath("../../../../../Polygons/CalfRight")
+
+[node name="FootRight" type="Bone2D" parent="Skeleton2D/Hip/LegRight/CalfRight"]
+position = Vector2(0, 128)
+rest = Transform2D(1, 0, 0, 1, 0, 128)
+auto_calculate_length_and_angle = false
+length = 64.0
+bone_angle = 0.0
+
+[node name="LegLeft" type="Bone2D" parent="Skeleton2D/Hip"]
+position = Vector2(32, 0)
+rest = Transform2D(1, 0, 0, 1, 32, 0)
+metadata/_local_pose_override_enabled_ = true
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/Hip/LegLeft"]
+position = Vector2(-16, 16)
+scale = Vector2(0.899976, 0.899976)
+remote_path = NodePath("../../../../Polygons/LegLeft")
+
+[node name="CalfLeft" type="Bone2D" parent="Skeleton2D/Hip/LegLeft"]
+position = Vector2(0, 80)
+rest = Transform2D(1, 0, 0, 1, -16, 80)
+metadata/_local_pose_override_enabled_ = true
+
+[node name="RemoteTransform2D" type="RemoteTransform2D" parent="Skeleton2D/Hip/LegLeft/CalfLeft"]
+position = Vector2(16, 64)
+scale = Vector2(0.9, 0.9)
+remote_path = NodePath("../../../../../Polygons/CalfLeft")
+
+[node name="FootLeft" type="Bone2D" parent="Skeleton2D/Hip/LegLeft/CalfLeft"]
+position = Vector2(0, 128)
+rest = Transform2D(1, 0, 0, 1, 0, 128)
+auto_calculate_length_and_angle = false
+length = 64.0
+bone_angle = 0.0
+
+[node name="SkeletonTargets" type="Node2D" parent="."]
+
+[node name="ArmRight" type="Marker2D" parent="SkeletonTargets"]
+position = Vector2(-98, 201)
+
+[node name="ArmLeft" type="Marker2D" parent="SkeletonTargets"]
+position = Vector2(76, 181)
+
+[node name="LegRight" type="Marker2D" parent="SkeletonTargets"]
+position = Vector2(-96, 416)
+
+[node name="LegLeft" type="Marker2D" parent="SkeletonTargets"]
+position = Vector2(16, 416)
+
+[node name="Camera2D" type="Camera2D" parent="."]

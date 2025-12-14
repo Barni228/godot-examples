@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://felylyyptxeq"]
+
+[ext_resource type="Script" uid="uid://ce4gua5k7qr28" path="res://YesTool.cs" id="1_uu6xs"]
+[ext_resource type="PackedScene" uid="uid://bjlueqnnmoa2f" path="res://not_tool.tscn" id="2_r0du0"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="YesTool" type="Node2D" parent="."]
+script = ExtResource("1_uu6xs")
+Color = Color(0.53980964, 0.46217775, 0.85333943, 1)
+
+[node name="NotTool" parent="." instance=ExtResource("2_r0du0")]

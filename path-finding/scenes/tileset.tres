@@ -1,0 +1,32 @@
+[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://yn4id1681ex5"]
+
+[ext_resource type="Texture2D" uid="uid://6y5nw8dmndbo" path="res://graphics/outside_walls.png" id="1_6kapj"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_uqqtq"]
+texture = ExtResource("1_6kapj")
+texture_region_size = Vector2i(390, 390)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-65, -65, 195, -65, 195, 65, -65, 65)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(195, 65, 195, -65, -195, -65, -195, 65)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(65, 65, -195, 65, -195, -65, 65, -65)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-65, 195, 65, 195, 65, -65, -65, -65)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-65, 65, -65, 195, 65, 195, 65, 65, 195, 65, 195, -65, -65, -65)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-65, -65, -195, -65, -195, 65, -65, 65, -65, 195, 65, 195, 65, -65)
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-65, 195, 65, 195, 65, -195, -65, -195)
+1:2/0 = 0
+1:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(65, 65, 195, 65, 195, -65, 65, -65, 65, -195, -65, -195, -65, 65)
+2:2/0 = 0
+2:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(65, -65, 65, -195, -65, -195, -65, -65, -195, -65, -195, 65, 65, 65)
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(65, 65, 65, -195, -65, -195, -65, 65)
+
+[resource]
+tile_size = Vector2i(390, 390)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_uqqtq")
