@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://ek7gndwqawtm"]
+
+[ext_resource type="Texture2D" uid="uid://bughr17whsghc" path="res://icon.svg" id="1_im0tn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_im0tn"]
+size = Vector2(128, 128)
+
+[node name="Block" type="RigidBody2D"]
+angular_damp = 10.0
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.11509896, 0.29073378, 0.17123768, 1)
+texture = ExtResource("1_im0tn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_im0tn")

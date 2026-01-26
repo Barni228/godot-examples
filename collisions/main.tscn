@@ -1,0 +1,25 @@
+[gd_scene load_steps=3 format=3 uid="uid://c24ri7qwuybqr"]
+
+[ext_resource type="PackedScene" uid="uid://dmq0t7ds4w173" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://ek7gndwqawtm" path="res://block.tscn" id="2_0xm2m"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_ig7tw")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Block" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(192, -160)
+
+[node name="Block2" parent="." instance=ExtResource("2_0xm2m")]
+position = Vector2(241, -409)
+mass = 2.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(0, 128)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+position = Vector2(-513.6599, 26.000015)
+scale = Vector2(1.1883986, 1)
+polygon = PackedVector2Array(-295, -92, -247, 10, -130, 156, -30, 219, 49, 227, 115, 227, 157, 217, 206, 169, 245, 100, 268, 13, 295, -26, 337, -58, 380, -61, 421, -37, 470, 13, 496, 52, 528, 143, 560, 234, 587, 263, 604, 271, 645, 269, 668, 255, 695, 227, 720, 187, 754, 123, 776, 72, 810, -1, 857, -42, 889, -42, 918, -28, 946, 64, 943, 117, 957, 319, -288, 336)
