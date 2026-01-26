@@ -1,0 +1,150 @@
+[gd_scene load_steps=6 format=3 uid="uid://d08laur2wx512"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_16peu"]
+content_margin_left = 32.0
+content_margin_top = 16.0
+content_margin_right = 32.0
+content_margin_bottom = 16.0
+bg_color = Color(0.28118682, 0.2811869, 0.28118676, 1)
+corner_radius_top_left = 1024
+corner_radius_top_right = 1024
+corner_radius_bottom_right = 1024
+corner_radius_bottom_left = 1024
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mwo5u"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_egmdp"]
+bg_color = Color(0.35820124, 0.5892862, 0.9969117, 1)
+corner_radius_top_left = 1024
+corner_radius_top_right = 1024
+corner_radius_bottom_right = 1024
+corner_radius_bottom_left = 1024
+
+[sub_resource type="Theme" id="Theme_16peu"]
+Button/styles/normal = SubResource("StyleBoxFlat_16peu")
+ProgressBar/styles/background = SubResource("StyleBoxEmpty_mwo5u")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_egmdp")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mwo5u"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.34968922, 0.34968936, 0.34968904, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="Practice" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -365.0
+offset_top = -206.0
+offset_right = 365.0
+offset_bottom = 206.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_16peu")
+color = Color(0.15686275, 0.15686275, 0.15686275, 1)
+
+[node name="Border" type="PanelContainer" parent="Background"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.02303523
+anchor_top = 0.04368932
+anchor_right = 0.9769648
+anchor_bottom = 0.9563107
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mwo5u")
+metadata/_edit_use_anchors_ = true
+
+[node name="MarginContainer" type="MarginContainer" parent="Background/Border"]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 36
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Background/Border/MarginContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Background/Border/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "Wow that's some really nice data"
+vertical_alignment = 1
+
+[node name="Really" type="RichTextLabel" parent="Background/Border/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.6892854, 0.6892854, 0.68928534, 1)
+theme_override_font_sizes/normal_font_size = 12
+theme_override_font_sizes/bold_italics_font_size = 14
+bbcode_enabled = true
+text = "This is [b][u][i][color=#0ff]REALLY[/color][/i][/u][/b] nice heading (this has html like tags but with [] instead of <>), if some letters look weird, its because of msdf (it scales fonts with you zoom in) so either choose a different font or change styles"
+fit_content = true
+
+[node name="GridContainer" type="GridContainer" parent="Background/Border/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+size_flags_stretch_ratio = 2.0
+theme_override_constants/h_separation = 8
+columns = 3
+
+[node name="Subscribed" type="Label" parent="Background/Border/MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Subscribed"
+
+[node name="SubLine" type="ProgressBar" parent="Background/Border/MarginContainer/VBoxContainer/GridContainer"]
+custom_minimum_size = Vector2(200, 10)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+value = 98.0
+fill_mode = 1
+show_percentage = false
+
+[node name="SubPercent" type="Label" parent="Background/Border/MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "98%"
+
+[node name="Unsubscribed" type="Label" parent="Background/Border/MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Unsubscribed"
+
+[node name="UnsubLine" type="ProgressBar" parent="Background/Border/MarginContainer/VBoxContainer/GridContainer"]
+custom_minimum_size = Vector2(200, 10)
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+value = 2.0
+fill_mode = 1
+show_percentage = false
+
+[node name="UnsubPercent" type="Label" parent="Background/Border/MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "2%"
+
+[node name="Button" type="Button" parent="Background/Border/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 6
+text = "Learn More"

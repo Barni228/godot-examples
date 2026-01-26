@@ -1,0 +1,119 @@
+[gd_scene load_steps=8 format=3 uid="uid://c66mfmq3lvqwp"]
+
+[ext_resource type="Theme" uid="uid://c5v4mrmqpduil" path="res://theme.tres" id="1_06t4h"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_06t4h"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_06t4h"]
+device = -1
+keycode = 4194309
+
+[sub_resource type="Shortcut" id="Shortcut_7vrkn"]
+events = [SubResource("InputEventKey_06t4h")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_7vrkn"]
+device = -1
+shift_pressed = true
+keycode = 81
+unicode = 81
+
+[sub_resource type="Shortcut" id="Shortcut_fu7sn"]
+events = [SubResource("InputEventKey_7vrkn")]
+
+[sub_resource type="GDScript" id="GDScript_06t4h"]
+script/source = "extends Button
+
+
+
+func _on_pressed() -> void:
+	get_tree().quit()
+"
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_06t4h")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -384.0
+offset_top = -364.0
+offset_right = 384.0
+offset_bottom = 364.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="PanelContainer/VBoxContainer"]
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 100
+text = "The Best Title Ever!!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 100
+theme_override_styles/separator = SubResource("StyleBoxEmpty_06t4h")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 128
+theme_override_constants/margin_right = 128
+
+[node name="Buttons" type="VBoxContainer" parent="PanelContainer/VBoxContainer/MarginContainer"]
+custom_minimum_size = Vector2(228, 0)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Start" type="Button" parent="PanelContainer/VBoxContainer/MarginContainer/Buttons"]
+layout_mode = 2
+tooltip_text = "Start The game"
+shortcut = SubResource("Shortcut_7vrkn")
+text = "Start"
+
+[node name="Tooltip" type="Button" parent="PanelContainer/VBoxContainer/MarginContainer/Buttons"]
+layout_mode = 2
+tooltip_text = "Other Buttons have this too (:
+Custom tooltip in theme"
+text = "TOOLTIP!!"
+
+[node name="Exit" type="Button" parent="PanelContainer/VBoxContainer/MarginContainer/Buttons"]
+layout_mode = 2
+tooltip_text = "Exit The Game"
+shortcut = SubResource("Shortcut_fu7sn")
+text = "Exit"
+script = SubResource("GDScript_06t4h")
+
+[node name="OptionButton" type="OptionButton" parent="PanelContainer/VBoxContainer/MarginContainer/Buttons"]
+layout_mode = 2
+alignment = 1
+selected = 0
+item_count = 3
+popup/item_0/text = "First"
+popup/item_0/id = 0
+popup/item_1/id = 1
+popup/item_1/separator = true
+popup/item_2/text = "Second?"
+popup/item_2/id = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer"]
+layout_mode = 2
+bbcode_enabled = true
+text = "This text is [u]special[/u]"
+fit_content = true
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/MarginContainer/Buttons/Exit" to="PanelContainer/VBoxContainer/MarginContainer/Buttons/Exit" method="_on_pressed"]
