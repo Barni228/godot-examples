@@ -86,8 +86,20 @@ text = "Dot: "
 
 [node name="DotLabel" type="Label" parent="CanvasLayer/GridContainer"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 text = "-0.69"
+horizontal_alignment = 2
+
+[node name="Angle" type="Label" parent="CanvasLayer/GridContainer"]
+layout_mode = 2
+text = "Angle:"
+
+[node name="AngleLabel" type="Label" parent="CanvasLayer/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "45°"
+horizontal_alignment = 2
 
 [node name="Point1" type="Label" parent="CanvasLayer/GridContainer"]
 layout_mode = 2
@@ -97,6 +109,7 @@ text = "P1 len:"
 unique_name_in_owner = true
 layout_mode = 2
 text = "1.23"
+horizontal_alignment = 2
 
 [node name="Point2" type="Label" parent="CanvasLayer/GridContainer"]
 layout_mode = 2
@@ -106,6 +119,7 @@ text = "P2 len:"
 unique_name_in_owner = true
 layout_mode = 2
 text = "4.20"
+horizontal_alignment = 2
 
 [node name="CheckButton" type="CheckButton" parent="CanvasLayer"]
 anchors_preset = 2

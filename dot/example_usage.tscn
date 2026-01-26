@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://xu8b0cxi0e22"]
+
+[ext_resource type="Texture2D" uid="uid://dxl8drwm3wd7r" path="res://icon.svg" id="1_2ksfw"]
+[ext_resource type="Script" uid="uid://dx8pm1ru64tqb" path="res://example_usage.gd" id="2_sdlos"]
+
+[node name="ExampleUsage" type="Node2D"]
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(576, 320)
+texture = ExtResource("1_2ksfw")
+script = ExtResource("2_sdlos")
+fov = 1.0471975511965976
+fov_range = 400.0
+rotating = false

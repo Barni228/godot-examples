@@ -87,6 +87,7 @@ func update() -> void:
 	var dot: float = p1.dot(p2)
 
 	%DotLabel.text = "%.2f" % dot
+	%AngleLabel.text = "%d°" % rad_to_deg(p1.angle_to_point(p2))
 	%Point1Len.text = "%.2f" % p1.length()
 	%Point2Len.text = "%.2f" % p2.length()
 	queue_redraw()
@@ -99,19 +100,6 @@ func _draw() -> void:
 	draw_line(center, %MovingPoint1.global_position, %MovingPoint1.color, line_width)
 	draw_line(center, %MovingPoint2.global_position, %MovingPoint2.color, line_width)
 	
-	# # Draw projection of p1 onto p2 as dashed green
-	# var vec2 = %MovingPoint2.global_position - center
-	# var vec1 = %MovingPoint1.global_position - center
-	# var proj_length = vec1.dot(vec2.normalized())
-	# var proj_point = center + vec2.normalized() * proj_length
-	# draw_circle(proj_point, 5, Color(0, 1, 0))
-	
-	# # Dashed effect
-	# var segments = 10
-	# var seg_vec = (proj_point - center) / segments
-	# for i in range(segments):
-	# 	if i % 2 == 0:
-	# 		draw_line(center + seg_vec * i, center + seg_vec * (i + 1), Color(0, 1, 0), 2)
 
 func find_nearest_point(pos: Vector2) -> Node2D:
 	var nodes := get_tree().get_nodes_in_group("point")
