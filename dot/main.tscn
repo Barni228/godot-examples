@@ -1,0 +1,122 @@
+[gd_scene load_steps=4 format=3 uid="uid://b17231817yb77"]
+
+[ext_resource type="Script" uid="uid://bu4qud8ygc2c7" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://dt8yxboofqkp4" path="res://circle.gd" id="2_0xm2m"]
+
+[sub_resource type="Theme" id="Theme_0xm2m"]
+default_font_size = 40
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ig7tw")
+metadata/_edit_lock_ = true
+
+[node name="Center" type="Control" parent="."]
+editor_description = "Make sure to change this controls size to (0, 0) FIRST, and then anchor it to the center"
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
+[node name="Camera2D" type="Camera2D" parent="Center"]
+unique_name_in_owner = true
+metadata/_edit_lock_ = true
+
+[node name="OuterLayer" type="Node2D" parent="Center"]
+unique_name_in_owner = true
+script = ExtResource("2_0xm2m")
+color = Color(1, 1, 1, 1)
+radius = 256.0
+filled = false
+width = 2.0
+antialiased = true
+metadata/_custom_type_script = "uid://dt8yxboofqkp4"
+
+[node name="CenterPoint" type="Node2D" parent="Center"]
+unique_name_in_owner = true
+script = ExtResource("2_0xm2m")
+color = Color(1, 1, 1, 1)
+radius = 10.0
+antialiased = true
+metadata/_custom_type_script = "uid://dt8yxboofqkp4"
+
+[node name="MovingPoint1" type="Node2D" parent="Center" groups=["point"]]
+unique_name_in_owner = true
+script = ExtResource("2_0xm2m")
+color = Color(0, 1, 1, 1)
+radius = 10.0
+antialiased = true
+metadata/_custom_type_script = "uid://dt8yxboofqkp4"
+
+[node name="MovingPoint2" type="Node2D" parent="Center" groups=["point"]]
+unique_name_in_owner = true
+script = ExtResource("2_0xm2m")
+color = Color(0, 1, 0, 1)
+radius = 10.0
+antialiased = true
+metadata/_custom_type_script = "uid://dt8yxboofqkp4"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer"]
+anchors_preset = -1
+anchor_top = 0.2
+anchor_right = 0.04
+anchor_bottom = 0.8
+offset_left = 4.0
+offset_right = 193.92
+grow_vertical = 2
+theme = SubResource("Theme_0xm2m")
+theme_override_constants/h_separation = 14
+columns = 2
+
+[node name="Dot" type="Label" parent="CanvasLayer/GridContainer"]
+layout_mode = 2
+text = "Dot: "
+
+[node name="DotLabel" type="Label" parent="CanvasLayer/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "-0.69"
+
+[node name="Point1" type="Label" parent="CanvasLayer/GridContainer"]
+layout_mode = 2
+text = "P1 len:"
+
+[node name="Point1Len" type="Label" parent="CanvasLayer/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1.23"
+
+[node name="Point2" type="Label" parent="CanvasLayer/GridContainer"]
+layout_mode = 2
+text = "P2 len:"
+
+[node name="Point2Len" type="Label" parent="CanvasLayer/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "4.20"
+
+[node name="CheckButton" type="CheckButton" parent="CanvasLayer"]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -31.0
+offset_right = 106.0
+grow_vertical = 0
+scale = Vector2(1.5, 1.5)
+pivot_offset = Vector2(0, 31)
+button_pressed = true
+text = "Outline"
+
+[connection signal="toggled" from="CanvasLayer/CheckButton" to="." method="_toggle_outline"]
