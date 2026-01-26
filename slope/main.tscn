@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3 uid="uid://dqrlaxeocgi2i"]
+
+[ext_resource type="PackedScene" uid="uid://d3mvy4034d0sw" path="res://player.tscn" id="1_ig7tw"]
+
+[node name="Main" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+visible = false
+position = Vector2(-96, 32)
+scale = Vector2(1.2, 1.2)
+polygon = PackedVector2Array(-576, 0, -480, 0, -256, 128, -96, 128, -32, 96, 64, 96, 160, 0, 288, 128, 384, 256, 448, 256, 512, 224, 576, 160, 640, 64, 768, 64, 768, 320, -576, 320)
+disabled = true
+
+[node name="CollisionPolygon2D2" type="CollisionPolygon2D" parent="StaticBody2D"]
+polygon = PackedVector2Array(-928, -32, -448, 448, 0, 448, 448, 0, 528, -128, 608, 0, 832, 192, 992, 192, 992, 544, -960, 544)
+
+[node name="Player" parent="." instance=ExtResource("1_ig7tw")]
+position = Vector2(512, -200)
+scale = Vector2(0.6, 0.6)

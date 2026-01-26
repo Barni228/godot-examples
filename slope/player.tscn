@@ -1,0 +1,49 @@
+[gd_scene load_steps=4 format=3 uid="uid://d3mvy4034d0sw"]
+
+[ext_resource type="Texture2D" uid="uid://k3txfukcdoye" path="res://icon.svg" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://oa82t73p3d85" path="res://player.gd" id="1_onrkg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
+size = Vector2(128, 128)
+
+[node name="Player" type="CharacterBody2D" node_paths=PackedStringArray("debug_rect_up", "debug_rect_right", "debug_rect_down", "debug_rect_left")]
+script = ExtResource("1_onrkg")
+debug_rect_up = NodePath("DebugRects/Top")
+debug_rect_right = NodePath("DebugRects/Right")
+debug_rect_down = NodePath("DebugRects/Bottom")
+debug_rect_left = NodePath("DebugRects/Left")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_onrkg")
+
+[node name="DebugRects" type="Node2D" parent="."]
+
+[node name="Top" type="ColorRect" parent="DebugRects"]
+offset_left = 64.0
+offset_top = -64.0
+offset_right = 192.0
+offset_bottom = -60.0
+rotation = 3.1415927
+
+[node name="Right" type="ColorRect" parent="DebugRects"]
+offset_left = 64.0
+offset_top = 64.0
+offset_right = 192.0
+offset_bottom = 68.0
+rotation = 4.712389
+
+[node name="Bottom" type="ColorRect" parent="DebugRects"]
+offset_left = -64.0
+offset_top = 64.0
+offset_right = 64.0
+offset_bottom = 68.0
+
+[node name="Left" type="ColorRect" parent="DebugRects"]
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = -60.0
+rotation = 1.5707964
